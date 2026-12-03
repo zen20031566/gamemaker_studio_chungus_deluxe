@@ -17,8 +17,8 @@ namespace GMSCD
 		}
 
 		GameObject* go = new GameObject(finalName);
-		Transform* transform = go->addComponent<Transform>();
-		transform->setPosition(pos);
+		//Transform* transform = go->addComponent<Transform>();
+		go->transform->setPosition(pos);
 		GameObjectCollection::add(go);
 		return go;
 	}
@@ -26,6 +26,7 @@ namespace GMSCD
 	GameObject::GameObject(std::string name)
 	{
 		this->name = name;
+		transform = addComponent<Transform>();
 	}
 
 	GameObject::~GameObject()

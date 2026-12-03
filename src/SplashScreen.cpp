@@ -21,7 +21,8 @@ void SplashScreen::onInitialize()
 	GameObject* logo = GameObject::create("logo");
 	logoSpriteRenderer = logo->addComponent<SpriteRenderer>();
 	logoSpriteRenderer->setTexture(logoTex);
-	logoSpriteRenderer->setTint(Vector4(1.0f, 1.0f, 1.0f, alpha));
+	logoSpriteRenderer->setColor(Vector3(1.0f, 1.0f, 1.0f));
+	logoSpriteRenderer->setOpacity(alpha);
 	Transform* logoTransform = logo->getComponent<Transform>();
 	logoTransform->setScale(Vector2(2.0f, 1.0f));
 	logoTransform->setPosition(Vector2(0.0f, 0.2f));
@@ -33,7 +34,8 @@ void SplashScreen::onInitialize()
 	GameObject* info = GameObject::create("info");
 	infoSpriteRenderer = info->addComponent<SpriteRenderer>();
 	infoSpriteRenderer->setTexture(infoTex);
-	infoSpriteRenderer->setTint(Vector4(1.0f, 1.0f, 1.0f, alpha));
+	infoSpriteRenderer->setColor(Vector3(1.0f, 1.0f, 1.0f));
+	infoSpriteRenderer->setOpacity(alpha);
 	Transform* infoTransform = info->getComponent<Transform>();
 	infoTransform->setScale(Vector2(2.0f, 1.0f) * 0.3f);
 	infoTransform->setPosition(Vector2(0.0f, -0.5f));
@@ -75,12 +77,15 @@ void SplashScreen::onUpdate(float deltaTime)
 		if (fadeTimer >= fadeDuration)
 		{
 			//switch screen after fade out
-			SceneStateMachine::loadScene("ShowcaseScene");
+			SceneStateMachine::loadScene("MainMenuScene");
 		}
 	}
 
-	logoSpriteRenderer->setTint(Vector4(1.0, 1.0, 1.0, alpha));
-	infoSpriteRenderer->setTint(Vector4(1.0, 1.0, 1.0, alpha));
+	logoSpriteRenderer->setColor(Vector3(1.0f, 1.0f, 1.0f));
+	logoSpriteRenderer->setOpacity(alpha);
+
+	infoSpriteRenderer->setColor(Vector3(1.0f, 1.0f, 1.0f));
+	infoSpriteRenderer->setOpacity(alpha);
 }
 
 void SplashScreen::onRender()

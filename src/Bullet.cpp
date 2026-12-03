@@ -15,7 +15,7 @@ Bullet::~Bullet()
 
 void Bullet::awake()
 {
-	transform = gameObject->getComponent<Transform>();
+	transform = gameObject->transform;
 	spriteRenderer = gameObject->addComponent<SpriteRenderer>();
 }
 

@@ -1,5 +1,6 @@
 #include "GameObjectCollection.h"
 #include <iostream>
+#include "BoxCollider.h"
 
 namespace GMSCD
 {
@@ -56,6 +57,8 @@ namespace GMSCD
 		{
 			go->runComponentUpdate(deltaTime);
 		}
+
+		BoxCollider::checkAll(); //update collisions
 	}
 
 	void GameObjectCollection::render()

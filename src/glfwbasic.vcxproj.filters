@@ -24,6 +24,12 @@
     <Filter Include="Components">
       <UniqueIdentifier>{9a3472d7-58bc-4602-ad03-e2a91bceeb9d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Components\Test">
+      <UniqueIdentifier>{519cb4ed-9585-46bb-b350-870f90074789}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scenes\Old">
+      <UniqueIdentifier>{9d21406d-da46-4745-9936-0a69d701b3f7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -86,9 +92,6 @@
     <ClCompile Include="SpriteRenderer.cpp">
       <Filter>Components</Filter>
     </ClCompile>
-    <ClCompile Include="ShowcaseScene.cpp">
-      <Filter>Scenes</Filter>
-    </ClCompile>
     <ClCompile Include="BaseComponent.cpp">
       <Filter>Components</Filter>
     </ClCompile>
@@ -101,25 +104,43 @@
     <ClCompile Include="Transform.cpp">
       <Filter>Components</Filter>
     </ClCompile>
-    <ClCompile Include="TestComponent.cpp">
-      <Filter>Components</Filter>
-    </ClCompile>
     <ClCompile Include="TextureAllocator.cpp">
       <Filter>Framework</Filter>
     </ClCompile>
     <ClCompile Include="TextureUtils.cpp">
       <Filter>Rendering</Filter>
     </ClCompile>
-    <ClCompile Include="Bomb.cpp">
+    <ClCompile Include="Player.cpp">
       <Filter>Components</Filter>
     </ClCompile>
-    <ClCompile Include="Bullet.cpp">
+    <ClCompile Include="BoxCollider.cpp">
       <Filter>Components</Filter>
+    </ClCompile>
+    <ClCompile Include="Bomb.cpp">
+      <Filter>Components\Test</Filter>
     </ClCompile>
     <ClCompile Include="Explosion.cpp">
-      <Filter>Components</Filter>
+      <Filter>Components\Test</Filter>
     </ClCompile>
-    <ClCompile Include="Player.cpp">
+    <ClCompile Include="Bullet.cpp">
+      <Filter>Components\Test</Filter>
+    </ClCompile>
+    <ClCompile Include="TestComponent.cpp">
+      <Filter>Components\Test</Filter>
+    </ClCompile>
+    <ClCompile Include="MainMenuScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="InfoScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="ShowcaseScene.cpp">
+      <Filter>Scenes\Old</Filter>
+    </ClCompile>
+    <ClCompile Include="GameScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
       <Filter>Components</Filter>
     </ClCompile>
   </ItemGroup>
@@ -181,9 +202,6 @@
     <ClInclude Include="SceneStateMachine.h">
       <Filter>Framework</Filter>
     </ClInclude>
-    <ClInclude Include="ShowcaseScene.h">
-      <Filter>Scenes</Filter>
-    </ClInclude>
     <ClInclude Include="SpriteRenderer.h">
       <Filter>Components</Filter>
     </ClInclude>
@@ -199,25 +217,49 @@
     <ClInclude Include="Transform.h">
       <Filter>Components</Filter>
     </ClInclude>
-    <ClInclude Include="TestComponent.h">
-      <Filter>Components</Filter>
-    </ClInclude>
     <ClInclude Include="TextureAllocator.h">
       <Filter>Framework</Filter>
     </ClInclude>
     <ClInclude Include="TextureUtils.h">
       <Filter>Rendering</Filter>
     </ClInclude>
-    <ClInclude Include="Bomb.h">
+    <ClInclude Include="Player.h">
       <Filter>Components</Filter>
     </ClInclude>
-    <ClInclude Include="Bullet.h">
+    <ClInclude Include="Signal.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="BoxCollider.h">
       <Filter>Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Bomb.h">
+      <Filter>Components\Test</Filter>
     </ClInclude>
     <ClInclude Include="Explosion.h">
+      <Filter>Components\Test</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>Components\Test</Filter>
+    </ClInclude>
+    <ClInclude Include="TestComponent.h">
+      <Filter>Components\Test</Filter>
+    </ClInclude>
+    <ClInclude Include="GMSCDComponents.h">
       <Filter>Components</Filter>
     </ClInclude>
-    <ClInclude Include="Player.h">
+    <ClInclude Include="MainMenuScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="InfoScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="ShowcaseScene.h">
+      <Filter>Scenes\Old</Filter>
+    </ClInclude>
+    <ClInclude Include="GameScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
       <Filter>Components</Filter>
     </ClInclude>
   </ItemGroup>

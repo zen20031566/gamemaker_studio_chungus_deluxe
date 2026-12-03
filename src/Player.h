@@ -4,6 +4,7 @@
 #include "Transform.h"
 #include "SpriteRenderer.h"
 #include "GMSCDMath.h"
+#include "Signal.h"
 
 class Player : public GMSCD::BaseComponent
 {
@@ -16,8 +17,11 @@ public:
 	void update(float deltaTime) override;
 	void render() override;
 
+	GMSCD::Signal<GMSCD::Vector2> onShoot;
+	GMSCD::Signal<> onBomb;
+
 private:
-	Transform* transform;
+	GMSCD::Transform* transform;
 	SpriteRenderer* spriteRenderer;
 	GMSCD::Texture2D* sprite;
 	float moveSpeed;

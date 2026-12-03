@@ -10,3 +10,4 @@
 #include "Camera.h"
 #include "GMSCDComponents.h"
 #include "TextureAllocator.h"
+#include "Signal.h"

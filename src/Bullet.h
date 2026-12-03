@@ -16,7 +16,7 @@ public:
 	void setDir(GMSCD::Vector2 dir);
 
 private:
-	Transform* transform;
+	GMSCD::Transform* transform;
 	SpriteRenderer* spriteRenderer;
 	float moveSpeed;
 	GMSCD::Vector2 moveDir;

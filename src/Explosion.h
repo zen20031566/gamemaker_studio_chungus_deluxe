@@ -17,7 +17,7 @@ public:
 	void render() override;
 
 private:
-	Transform* transform;
+	GMSCD::Transform* transform;
 	SpriteRenderer* spriteRenderer;
 	float lifeTime = 0.0f;
 };

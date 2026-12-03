@@ -64,6 +64,8 @@ void Player::update(float deltaTime)
 		GameObject* bulletObj = GameObject::create("bullet", pos);
 		Bullet* bullet = bulletObj->addComponent<Bullet>();
 		bullet->setDir(bulletDir);
+
+		onShoot.emit(bulletDir);
 	}
 
 	//bomb
@@ -72,6 +74,7 @@ void Player::update(float deltaTime)
 		GameObject* bombObj = GameObject::create("bomb", pos);
 		bombObj->addComponent<Bomb>();
 
+		onBomb.emit();
 	}
 }
 

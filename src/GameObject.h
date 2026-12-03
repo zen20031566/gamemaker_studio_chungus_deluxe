@@ -7,6 +7,8 @@
 
 namespace GMSCD
 { 
+	class Transform;
+
 	class GameObject
 	{
 	public:
@@ -101,6 +103,8 @@ namespace GMSCD
 	
 		void destroy();
 		bool shouldDestroy() const;
+
+		GMSCD::Transform* transform;
 
 	protected:
 		std::string name;
