@@ -109,6 +109,11 @@ namespace GMSCD
 		setPosition(Vector3(x, y, z));
 	}
 
+	Vector3 Camera::getPosition()
+	{
+		return position;
+	}
+
 	Vector3 Camera::screenToWorld(Vector2 screenPos)
 	{
 		// Normalize screenPos to -1~1 range 
@@ -140,4 +145,5 @@ namespace GMSCD
 		return worldPos.x >= minX && worldPos.x <= maxX &&
 			worldPos.y >= minY && worldPos.y <= maxY;
 	}
+
 }

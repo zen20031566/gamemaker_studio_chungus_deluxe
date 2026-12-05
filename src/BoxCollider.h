@@ -26,6 +26,8 @@ namespace GMSCD
 		Signal<BoxCollider*> onCollisionExit;
 
 		Vector2 size = Vector2(1.0f, 1.0f);
+		Vector2 offset = Vector2(0.0f, 0.0f);   
+		Vector2 getCenter() const;
 
 		// Checks every pair of colliders, call once per frame
 		static void checkAll();

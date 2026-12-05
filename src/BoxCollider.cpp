@@ -48,8 +48,8 @@ namespace GMSCD
 
 	bool BoxCollider::overlaps(BoxCollider* other) const
 	{
-		Vector2 a = gameObject->transform->getPosition();
-		Vector2 b = other->gameObject->transform->getPosition();
+		Vector2 a = getCenter();
+		Vector2 b = other->getCenter();
 
 		return Mathf::abs(a.x - b.x) < (size.x + other->size.x) * 0.5f &&
 			Mathf::abs(a.y - b.y) < (size.y + other->size.y) * 0.5f;
@@ -138,7 +138,7 @@ namespace GMSCD
 
 		buildDebugMesh();
 
-		Vector2 pos = gameObject->transform->getPosition();
+		Vector2 pos = getCenter();
 
 		RenderParams param{};
 		param.texture = debugTexture;
@@ -148,6 +148,13 @@ namespace GMSCD
 		param.scale = { size.x, size.y, 1.0f };
 
 		Graphics::drawMesh(debugMesh, param);
+	}
+
+	Vector2 BoxCollider::getCenter() const
+	{
+		Vector2 center = gameObject->transform->getPosition();
+		center += offset;
+		return center;
 	}
 }
 

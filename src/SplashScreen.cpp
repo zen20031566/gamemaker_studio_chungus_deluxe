@@ -78,6 +78,7 @@ void SplashScreen::onUpdate(float deltaTime)
 		{
 			//switch screen after fade out
 			SceneStateMachine::loadScene("MainMenuScene");
+			return;
 		}
 	}
 

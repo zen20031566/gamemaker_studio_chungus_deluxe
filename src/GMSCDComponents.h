@@ -8,3 +8,6 @@
 #include "Explosion.h"
 #include "Player.h"
 #include "BoxCollider.h"
+#include "Dino.h"
+#include "Cactus.h"
+#include "ProgressBar.h"

@@ -7,8 +7,15 @@ namespace GMSCD
 	BaseScene* SceneStateMachine::currentScene;
 	unsigned int SceneStateMachine::sceneIdCounter;
 	std::vector<BaseScene*> SceneStateMachine::sceneList;
+	std::string SceneStateMachine::pendingScene;
 
 	void SceneStateMachine::loadScene(const std::string name)
+	{
+		// only remember it, switch at the start of the next update
+		pendingScene = name;
+	}
+
+	void SceneStateMachine::changeScene(const std::string name)
 	{
 		// 1. Look for the scene matching the name
 		// 2. If found:
@@ -23,8 +30,7 @@ namespace GMSCD
 		{
 			if (currentScene != nullptr) currentScene->deactivate();
 			GameObjectCollection::dispose();
-			BaseScene* newScene = it->second;
-			currentScene = newScene;
+			currentScene = it->second;
 			currentScene->initialize();
 			currentScene->activate();
 		}
@@ -36,6 +42,13 @@ namespace GMSCD
 
 	void SceneStateMachine::update(float deltaTime)
 	{
+		if (!pendingScene.empty())
+		{
+			std::string next = pendingScene;
+			pendingScene.clear();
+			changeScene(next);
+		}
+
 		// Update current scene if there is one.
 		if (currentScene != nullptr) currentScene->update(deltaTime);
 	}
@@ -67,6 +80,8 @@ namespace GMSCD
 
 		// set currentScene to nullptr for safety.
 		currentScene = nullptr;
+
+		pendingScene.clear();
 	}
 
 	void SceneStateMachine::loadScene(const unsigned int index)

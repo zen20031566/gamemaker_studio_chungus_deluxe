@@ -64,5 +64,8 @@ namespace GMSCD
 		static std::vector<BaseScene*> sceneList;
 		static BaseScene* currentScene;
 		static unsigned int sceneIdCounter;
+
+		static std::string pendingScene;
+		static void changeScene(const std::string name);
 	};
 }

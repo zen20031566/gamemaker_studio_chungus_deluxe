@@ -46,14 +46,14 @@ void MainMenuScene::onInitialize()
 	infoButton = createMenuButton("infoButton", Vector2(0.0f, -0.5f), buttonScale, infoTex);
 	exitButton = createMenuButton("exitButton", Vector2(0.0f, -0.8f), buttonScale, exitTex);
 
-	startButton->onClick.connect([this]()
+	startButton->onClick.connect([]()
 		{
-			pendingScene = "ShowcaseScene";
+			SceneStateMachine::loadScene("GameScene");
 		});
 
-	infoButton->onClick.connect([this]()
+	infoButton->onClick.connect([]()
 		{
-			pendingScene = "InfoScene";
+			SceneStateMachine::loadScene("InfoScene");
 		});
 
 	exitButton->onClick.connect([]()
@@ -74,12 +74,7 @@ void MainMenuScene::onDeactivate()
 
 void MainMenuScene::onUpdate(float deltaTime)
 {
-	if (!pendingScene.empty())
-	{
-		std::string sceneToLoad = pendingScene;
-		pendingScene.clear();
-		SceneStateMachine::loadScene(sceneToLoad);
-	}
+
 }
 
 void MainMenuScene::onRender()

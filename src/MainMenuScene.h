@@ -31,6 +31,4 @@ private:
 		GMSCD::Vector2 position,
 		GMSCD::Vector2 scale,
 		GMSCD::Texture2D* texture);
-
-	std::string pendingScene;
 };

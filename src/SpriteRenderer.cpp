@@ -1,7 +1,6 @@
 #include "SpriteRenderer.h"
 #include "Graphics.h"
 #include "Transform.h"
-#include "Vector2.h"
 #include "TextureUtils.h"
 #include "TextureAllocator.h"
 
@@ -10,8 +9,6 @@ using namespace GMSCD;
 SpriteRenderer::SpriteRenderer(GameObject* go) : BaseComponent(go)
 {
 	std::cout << gameObject->getName().c_str() << ": [SpriteRenderer] component created" << std::endl;
-
-	std::vector<Vertex> vertices;
 
 	buildMesh();
 	texture = TextureUtils::checkerTexture2D();
