@@ -4,12 +4,12 @@
 
 namespace GMSCD
 {
-	std::unordered_set<GameObject*> GameObjectCollection::gameObjects;
-	std::unordered_set<GameObject*> GameObjectCollection::gameObjectsToAdd;
+	std::vector<GameObject*> GameObjectCollection::gameObjects;
+	std::vector<GameObject*> GameObjectCollection::gameObjectsToAdd;
 
 	void GameObjectCollection::add(GameObject* go)
 	{
-		gameObjectsToAdd.insert(go);
+		gameObjectsToAdd.push_back(go);
 		//gameObjects.insert(go);
 	}
 
@@ -33,7 +33,7 @@ namespace GMSCD
 		//Only if there are new objects
 		if (!gameObjectsToAdd.empty())
 		{
-			std::unordered_set<GameObject*> gameObjectsToInit;
+			std::vector<GameObject*> gameObjectsToInit;
 			gameObjectsToInit.swap(gameObjectsToAdd);
 
 			// 2. For all element in gameObjectsToAdd, run its awake fn
@@ -48,7 +48,7 @@ namespace GMSCD
 				go->runComponentStart();
 
 				//add only after awake and start done
-				gameObjects.insert(go);
+				gameObjects.push_back(go);
 			}
 		}
 
@@ -76,10 +76,8 @@ namespace GMSCD
 	void GameObjectCollection::dispose()
 	{
 		// delete all element in gameObjects
-		for (GameObject* go : gameObjects)
-		{
-			delete go;
-		}
+		for (GameObject* go : gameObjects) delete go;
+		for (GameObject* go : gameObjectsToAdd) delete go;
 
 		// clear gameObjects array
 		gameObjects.clear();

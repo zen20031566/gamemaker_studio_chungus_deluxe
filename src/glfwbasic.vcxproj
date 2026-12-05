@@ -169,7 +169,6 @@
     <ClCompile Include="SpriteRenderer.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="SceneStateMachine.cpp" />
-    <ClCompile Include="ShowcaseScene.cpp" />
     <ClCompile Include="SplashScreen.cpp" />
     <ClCompile Include="TestComponent.cpp" />
     <ClCompile Include="Texture2D.cpp" />
@@ -214,7 +213,6 @@
     <ClInclude Include="SpriteRenderer.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="SceneStateMachine.h" />
-    <ClInclude Include="ShowcaseScene.h" />
     <ClInclude Include="SplashScreen.h" />
     <ClInclude Include="TestComponent.h" />
     <ClInclude Include="Texture2D.h" />

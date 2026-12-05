@@ -27,9 +27,6 @@
     <Filter Include="Components\Test">
       <UniqueIdentifier>{519cb4ed-9585-46bb-b350-870f90074789}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Scenes\Old">
-      <UniqueIdentifier>{9d21406d-da46-4745-9936-0a69d701b3f7}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -130,9 +127,6 @@
     </ClCompile>
     <ClCompile Include="InfoScene.cpp">
       <Filter>Scenes</Filter>
-    </ClCompile>
-    <ClCompile Include="ShowcaseScene.cpp">
-      <Filter>Scenes\Old</Filter>
     </ClCompile>
     <ClCompile Include="GameScene.cpp">
       <Filter>Scenes</Filter>
@@ -261,9 +255,6 @@
     </ClInclude>
     <ClInclude Include="InfoScene.h">
       <Filter>Scenes</Filter>
-    </ClInclude>
-    <ClInclude Include="ShowcaseScene.h">
-      <Filter>Scenes\Old</Filter>
     </ClInclude>
     <ClInclude Include="GameScene.h">
       <Filter>Scenes</Filter>

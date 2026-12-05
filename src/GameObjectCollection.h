@@ -24,7 +24,7 @@ namespace GMSCD
 
 	private:
 
-		static std::unordered_set<GameObject*> gameObjects;
-		static std::unordered_set<GameObject*> gameObjectsToAdd;
+		static std::vector<GameObject*> gameObjects;
+		static std::vector<GameObject*> gameObjectsToAdd;
 	};
 }

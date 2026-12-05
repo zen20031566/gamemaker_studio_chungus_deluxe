@@ -5,8 +5,6 @@ using namespace GMSCD;
 
 void InfoScene::onInitialize()
 {
-	pendingScene.clear();
-
 	TextureConfig textureConfig = { TextureWrapMode::CLAMP, TextureWrapMode::CLAMP, TextureFilterMode::LINEAR };
 
 	// Placeholder images. Replace with your info screen image and back button image.
@@ -34,13 +32,13 @@ void InfoScene::onInitialize()
 
 	backButton->onClick.connect([this]()
 		{
-			pendingScene = "MainMenuScene";
+			SceneStateMachine::loadScene("MainMenuScene");
 		});
 }
 
 void InfoScene::onActivate()
 {
-
+	Camera::setPosition(0.0f, 0.0f, 0.0f);
 }
 
 void InfoScene::onDeactivate()
@@ -50,12 +48,7 @@ void InfoScene::onDeactivate()
 
 void InfoScene::onUpdate(float deltaTime)
 {
-	if (!pendingScene.empty())
-	{
-		std::string sceneToLoad = pendingScene;
-		pendingScene.clear();
-		SceneStateMachine::loadScene(sceneToLoad);
-	}
+
 }
 
 void InfoScene::onRender()

@@ -21,6 +21,4 @@ private:
 	GMSCD::Texture2D* backTex = nullptr;
 
 	GMSCD::Button* backButton = nullptr;
-
-	std::string pendingScene;
 };

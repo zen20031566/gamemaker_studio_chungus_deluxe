@@ -10,7 +10,7 @@ using namespace GMSCD;
 
 void GameScene::onInitialize()
 {
-	BoxCollider::debugDraw = true;
+	//BoxCollider::debugDraw = true;
 
 	GameObject* bar = GameObject::create("levelBar", Vector2(0.0f, 0.8f));
 	progressBar = bar->addComponent<ProgressBar>();
@@ -50,13 +50,27 @@ void GameScene::onInitialize()
 	dino->onDead.connect([this]()
 		{
 			std::cout << "You died!" << std::endl;
-			// game over logic here
+			GameObject* popupObj = GameObject::create("popupWindow");
+			PopupWindow* popup = popupObj->addComponent<PopupWindow>();
+			popup->init("../assets/lose.png", "../assets/back.jpg");   // background, button
+
+			popup->onButtonClick.connect([]()
+				{
+					SceneStateMachine::loadScene("MainMenuScene");
+				});
 		});
 
 	dino->onWin.connect([this]()
 		{
 			std::cout << "You win!" << std::endl;
-			// win logic here
+			GameObject* popupObj = GameObject::create("popupWindow");
+			PopupWindow* popup = popupObj->addComponent<PopupWindow>();
+			popup->init("../assets/win.png", "../assets/back.jpg");   // background, button
+
+			popup->onButtonClick.connect([]()
+				{
+					SceneStateMachine::loadScene("MainMenuScene");
+				});
 		});
 }
 

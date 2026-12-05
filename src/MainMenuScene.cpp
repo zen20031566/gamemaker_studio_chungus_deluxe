@@ -64,7 +64,7 @@ void MainMenuScene::onInitialize()
 
 void MainMenuScene::onActivate()
 {
-
+	Camera::setPosition(0.0f, 0.0f, 0.0f);
 }
 
 void MainMenuScene::onDeactivate()

@@ -1,6 +1,5 @@
 #include "GameMakerStudioChungusDeluxe.h"
 #include "SplashScreen.h"
-#include "ShowcaseScene.h"
 #include "MainMenuScene.h"
 #include "InfoScene.h"
 #include "GameScene.h"
@@ -16,7 +15,6 @@ int main()
 	if (result == 1)
 	{
 		SceneStateMachine::addScene<SplashScreen>();
-		SceneStateMachine::addScene<ShowcaseScene>();
 		SceneStateMachine::addScene<MainMenuScene>();
 		SceneStateMachine::addScene<InfoScene>();
 		SceneStateMachine::addScene<GameScene>();
